@@ -1,0 +1,5 @@
+# creating a tokens . 
+with open("data/the-verdict.txt","r",encoding="utf-8") as f:
+    raw_text = f.read()
+    print("Length of dataset in characters: ", len(raw_text))
+    print(raw_text[:90])  
