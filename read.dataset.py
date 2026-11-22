@@ -17,9 +17,9 @@ with open("data/the-verdict.txt", "r", encoding="utf-8") as f:
     print("Vocabulary size: ", vocab_size)
     vocab = {token: integer for integer, token in enumerate(all_tokens)}
 
-# creating an simpleTokenizerV1.
+# creating an simpleTokenizerV2.
 
-class SimpleTokenizerV1:
+class SimpleTokenizerV2:
     def __init__(self, vocab):
         self.str_to_int = vocab
         self.int_to_str = {i: s for s, i in vocab.items()}
@@ -31,6 +31,10 @@ class SimpleTokenizerV1:
         tokens = [
             item.strip() for item in tokens if item.strip()
             ]
+        tokens = [
+        item if item in self.str_to_int 
+        else "<|unk|>" for item in tokens
+        ]
         ids = [self.str_to_int[s] for s in tokens]
         return ids
 
@@ -43,7 +47,7 @@ class SimpleTokenizerV1:
 
 # creating the object for simpleTokenizerV1 class and testing the encode method.
 
-tokenizer = SimpleTokenizerV1(vocab)
+tokenizer = SimpleTokenizerV2(vocab)
 text = """It's the last he painted , you know," Mrs.Gisburn said with pardonable pride."""
 ids = tokenizer.encode(text)
 print(ids)
@@ -53,3 +57,25 @@ print(tokenizer.decode(ids))  # to check if the decode method is working properl
 print(tokenizer.encode(text))"""
 
 # to modify the encode method to handle the words which is not in the vocabulary.
+
+all_tokens = sorted(list(set(tokens)))
+all_tokens.extend(["<|endoftext|>", "<|unk|>"])  # adding the special tokens to the vocabulary.
+
+vocab = {token: integer for integer, token in enumerate(all_tokens)}
+tokenizer = SimpleTokenizerV2(vocab)
+
+# to check if the tokens which are not listed are handle properly or not.
+text1 = "Hello, do you like tea?"
+text2 = "In the sunlight terraces of the palace."
+text = "<|endoftext|> ".join((text1, text2))
+
+print(text)
+tokenizer.encode(text)
+tokenizer.decode(tokenizer.encode(text))
+
+
+len(vocab.items()) # checking the length of the vocabulary after adding the special tokens.
+for i, item in enumerate(list(vocab.items())[-5:]):
+    print(item)
+    
+
