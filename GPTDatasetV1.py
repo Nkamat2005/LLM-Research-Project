@@ -1,5 +1,5 @@
-from torch.utils.data import Dataset, DataLoader
 import torch
+from torch.utils.data import Dataset, DataLoader
 class GPTDatasetV1(Dataset):
     def __init__(self,text, tokenizer, max_length, stride):
         self.input_ids = []
@@ -7,6 +7,8 @@ class GPTDatasetV1(Dataset):
 
         # tokenize the entire text.
         token_ids = tokenizer.encode(text, allowed_special={"<|endoftext|>"})
+
+        # use a sliding window to chunk the book into overlapping chunks of max_length tokens.
         for i in range(0, len(token_ids) - max_length, stride):
             input_chunk = token_ids[i:i + max_length]
             target_chunk = token_ids[i + 1:i + max_length + 1]

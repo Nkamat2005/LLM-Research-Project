@@ -41,11 +41,12 @@ class SimpleTokenizerV2:
     # decoding the tokens into text.
     def decode(self, ids):
         text = " ".join([self.int_to_str[i] for i in ids])
+
         # Replace spaces before the specified punctuation marks with no space
         text = re.sub(r'\s([,.:;?_!"()])', r'\1', text)
         return text
 
-# creating the object for simpleTokenizerV1 class and testing the encode method.
+# creating the object for simpleTokenizerV2 class and testing the encode method.
 
 tokenizer = SimpleTokenizerV2(vocab)
 text = """It's the last he painted , you know," Mrs.Gisburn said with pardonable pride."""
@@ -75,7 +76,9 @@ tokenizer.decode(tokenizer.encode(text))
 
 
 len(vocab.items()) # checking the length of the vocabulary after adding the special tokens.
-for i, item in enumerate(list(vocab.items())[-5:]):
+for i, item in enumerate(vocab.items()):
     print(item)
+    if i>=50:
+        break   
     
 
