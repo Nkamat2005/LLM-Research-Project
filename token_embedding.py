@@ -11,7 +11,7 @@ torch.manual_seed(123)  # for reproducibility
 embedding_layer = torch.nn.Embedding(vocab_size, output_dim) 
 print("Embedding layer weights before training:\n", embedding_layer.weight)
 
-#positional embedding
+# token embedding
 # Read dataset
 with open("data/the-verdict.txt", "r", encoding="utf-8") as f:
     raw_text = f.read()
@@ -30,3 +30,14 @@ print("\nInput shape:", inputs.shape)
 
 token_embeddings = token_embedding_layer(inputs)
 print("\nToken embeddings shape:", token_embeddings.shape)
+
+#positional embedding
+context_length=max_length
+positional_embedding_layer = torch.nn.Embedding(context_length, output_dim)
+position_embeddings=positional_embedding_layer(torch.arange(max_length))
+print("\nPosition embeddings shape:", position_embeddings.shape)
+torch.Size([4, 256])
+
+ #input embedding
+input_embeddings = token_embeddings + position_embeddings
+print("\nInput embeddings shape:", input_embeddings.shape)
