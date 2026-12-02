@@ -38,6 +38,7 @@ position_embeddings=positional_embedding_layer(torch.arange(max_length))
 print("\nPosition embeddings shape:", position_embeddings.shape)
 torch.Size([4, 256])
 
- #input embedding
+ #input embeddings
+ 
 input_embeddings = token_embeddings + position_embeddings
 print("\nInput embeddings shape:", input_embeddings.shape)
