@@ -1,8 +1,6 @@
 import importlib.metadata
 import tiktoken  # openai tiktoken library for tokenization
 
-
-
 # Check that the tiktoken version is correct
 print("tiktoken version:", importlib.metadata.version("tiktoken"))
 
